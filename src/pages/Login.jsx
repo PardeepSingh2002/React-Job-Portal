@@ -1,9 +1,11 @@
 import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeContext";
+import { AuthContext } from "../context/AuthContext";
 
 function Login() {
     const { theme } = useContext(ThemeContext);
+    const { login } = useContext(AuthContext);
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
@@ -49,10 +51,8 @@ function Login() {
         if (!validate()) return;
 
         const user = { email, role };
-        localStorage.setItem("user", JSON.stringify(user));
-
-        console.log("Logged in user:", user);
-
+        login(user);
+       
         if (role === "seeker") navigate("/jobs");
         else if (role === "recruiter") navigate("/dashboard");
     };
